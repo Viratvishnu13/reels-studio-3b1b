@@ -32,6 +32,30 @@ DOCS_DIR = ROOT / "docs"
 GALLERY_PATH = DOCS_DIR / "gallery.json"
 SR = 44100
 
+VOICE_MAP: dict[str, tuple[str, str, str]] = {
+    "English - Male": ("en-US-AndrewNeural", "en", "base.en"),
+    "English - Female": ("en-US-AvaNeural", "en", "base.en"),
+    "Tamil - Male": ("ta-IN-ValluvarNeural", "ta", "small"),
+    "Tamil - Female": ("ta-IN-PallaviNeural", "ta", "small"),
+}
+
+THEME_MAP: dict[str, dict[str, str]] = {
+    "3B1B Blue": {"bg": "#0B0E14", "accent": "#58C4DD", "highlight": "#F4D35E"},
+    "Sunset Gold": {"bg": "#110F18", "accent": "#F4A261", "highlight": "#FFE066"},
+    "Neon Teal": {"bg": "#061114", "accent": "#2EE6A6", "highlight": "#58C4DD"},
+    "Chalk Classic": {"bg": "#000000", "accent": "#EAEAEA", "highlight": "#F4D35E"},
+}
+
+
+def resolve_voice(voice_input: str) -> tuple[str, str, str]:
+    """Return (edge_tts_voice_id, whisper_lang, whisper_model)."""
+    cleaned = voice_input.strip()
+    if cleaned in VOICE_MAP:
+        return VOICE_MAP[cleaned]
+    if cleaned.lower().startswith("ta-"):
+        return (cleaned, "ta", "small")
+    return (cleaned or "en-US-AndrewNeural", "en", "base.en")
+
 
 def run(cmd: list[str], cwd: Path | None = None) -> None:
     print(f"$ {' '.join(cmd)}", flush=True)
@@ -255,7 +279,7 @@ def render_html_composition(
         --coral: #FC6255;
         --neutral: #C8D1DC;
         --ink: #EAEAEA;
-        --font-sans: "DejaVu Sans", "Liberation Sans", sans-serif;
+        --font-sans: "Noto Sans Tamil", "DejaVu Sans", "Liberation Sans", sans-serif;
         --font-math: "Georgia", "DejaVu Serif", serif;
       }}
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
@@ -496,18 +520,28 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Generate a 3Blue1Brown vertical reel.")
     parser.add_argument("--title", required=True, help="Reel title.")
     parser.add_argument("--script", required=True, help="Spoken script text.")
-    parser.add_argument("--voice", default="en-US-AndrewNeural", help="Edge TTS voice.")
+    parser.add_argument("--voice", default="English - Male", help="Voice choice (English/Tamil Male or Female, or Edge TTS ID).")
+    parser.add_argument("--theme", default="3B1B Blue", help="Color theme preset.")
     parser.add_argument("--rate", default="+8%", help="Edge TTS speaking rate.")
-    parser.add_argument("--accent", default="#58C4DD", help="Primary hex accent color.")
-    parser.add_argument("--highlight", default="#F4D35E", help="Active-word highlight hex color.")
-    parser.add_argument("--bg-color", default="#0B0E14", help="Background hex color.")
+    parser.add_argument("--accent", default="", help="Optional primary hex accent color override.")
+    parser.add_argument("--highlight", default="", help="Optional active-word highlight hex color override.")
+    parser.add_argument("--bg-color", default="", help="Optional background hex color override.")
     parser.add_argument("--caption-size", type=int, default=56, help="Caption font size in px (40-72).")
     parser.add_argument("--words-per-chunk", type=int, default=4, help="Words per caption chunk (2-6).")
     parser.add_argument("--grid-opacity", type=float, default=0.06, help="Grid opacity (0.0-0.25).")
     parser.add_argument("--eyebrow", default="3B1B REELS STUDIO", help="Small header label.")
-    parser.add_argument("--whisper-model", default="base.en", help="Whisper model name.")
+    parser.add_argument("--whisper-model", default="", help="Optional Whisper model override.")
     parser.add_argument("--update-gallery", action="store_true", help="Update docs/gallery.json.")
     args = parser.parse_args()
+
+    edge_voice, whisper_lang, default_model = resolve_voice(args.voice)
+    whisper_model = args.whisper_model.strip() or default_model
+    theme = THEME_MAP.get(args.theme, THEME_MAP["3B1B Blue"])
+    accent = args.accent.strip() or theme["accent"]
+    highlight = args.highlight.strip() or theme["highlight"]
+    bg_color = args.bg_color.strip() or theme["bg"]
+
+    print(f"Using voice={edge_voice} lang={whisper_lang} whisper={whisper_model} theme={args.theme}", flush=True)
 
     WORK.mkdir(parents=True, exist_ok=True)
     EXPORT_DIR.mkdir(parents=True, exist_ok=True)
@@ -517,7 +551,7 @@ def main() -> int:
     voice_wav = WORK / "voice.wav"
     run([
         "edge-tts",
-        "--voice", args.voice,
+        "--voice", edge_voice,
         "--rate", args.rate,
         "--text", args.script.strip(),
         "--write-media", str(voice_raw),
@@ -530,11 +564,11 @@ def main() -> int:
         str(voice_wav),
     ])
 
-    # 2. Whisper word-level timestamps
+    # 2. Whisper word-level timestamps (auto multilingual for Tamil)
     run([
         "whisper", str(voice_wav),
-        "--model", args.whisper_model,
-        "--language", "en",
+        "--model", whisper_model,
+        "--language", whisper_lang,
         "--output_format", "json",
         "--word_timestamps", "True",
         "--output_dir", str(WORK),
@@ -553,9 +587,9 @@ def main() -> int:
     render_html_composition(
         title=args.title,
         eyebrow=args.eyebrow,
-        accent=args.accent,
-        highlight=args.highlight,
-        bg_color=args.bg_color,
+        accent=accent,
+        highlight=highlight,
+        bg_color=bg_color,
         caption_size=args.caption_size,
         words_per_chunk=args.words_per_chunk,
         grid_opacity=args.grid_opacity,

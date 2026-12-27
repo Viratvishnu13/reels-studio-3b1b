@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>3B1B Reels Studio — Web Generator</title>
+    <title>3B1B Reels Maker</title>
     <style>
       :root {
         --bg: #0b0e14;
@@ -17,18 +17,14 @@
         --ink: #eaeaea;
         --muted: #9aa7b8;
       }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
       body {
         background:
           radial-gradient(circle at 20% 0%, #152033 0%, transparent 45%),
           radial-gradient(circle at 80% 100%, #10201a 0%, transparent 45%),
           var(--bg);
         color: var(--ink);
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans Tamil", Roboto, sans-serif;
         min-height: 100vh;
         line-height: 1.5;
       }
@@ -43,158 +39,115 @@
       }
       .container {
         position: relative;
-        max-width: 1120px;
+        max-width: 1040px;
         margin: 0 auto;
-        padding: 32px 20px 64px;
+        padding: 28px 18px 64px;
       }
       header {
         display: flex;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        gap: 16px;
-        margin-bottom: 28px;
-        padding-bottom: 20px;
+        gap: 14px;
+        margin-bottom: 24px;
+        padding-bottom: 18px;
         border-bottom: 1px solid var(--border);
       }
-      .brand h1 {
-        font-size: 1.75rem;
-        font-weight: 800;
-        letter-spacing: -0.02em;
-      }
-      .brand h1 span {
-        color: var(--blue);
-      }
-      .brand p {
-        color: var(--muted);
-        font-size: 0.95rem;
-        margin-top: 4px;
-      }
+      h1 { font-size: 1.7rem; font-weight: 800; letter-spacing: -0.02em; }
+      h1 span { color: var(--blue); }
+      .sub { color: var(--muted); font-size: 0.94rem; margin-top: 2px; }
+      nav { display: flex; flex-wrap: wrap; gap: 10px; }
       .pill {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        padding: 8px 14px;
+        padding: 8px 15px;
         border-radius: 999px;
         background: var(--panel);
         border: 1px solid var(--border);
-        color: var(--yellow);
-        font-size: 0.85rem;
-        font-weight: 600;
+        color: var(--ink);
+        font-size: 0.88rem;
+        font-weight: 700;
         text-decoration: none;
       }
-      .pill:hover {
-        border-color: var(--blue);
-      }
+      .pill.active { border-color: var(--blue); color: var(--blue); }
+      .pill:hover { border-color: var(--yellow); }
       .layout {
         display: grid;
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 24px;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 22px;
         align-items: start;
       }
-      @media (max-width: 880px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
+      @media (max-width: 840px) {
+        .layout { grid-template-columns: 1fr; }
       }
       .card {
-        background: rgba(18, 24, 36, 0.92);
+        background: rgba(18, 24, 36, 0.94);
         border: 1px solid var(--border);
-        border-radius: 16px;
+        border-radius: 18px;
         padding: 22px;
         box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       }
-      .card h2 {
-        font-size: 1.15rem;
-        margin-bottom: 14px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
+      .card h2 { font-size: 1.2rem; margin-bottom: 6px; }
+      .step-hint { color: var(--muted); font-size: 0.9rem; margin-bottom: 14px; }
       label {
         display: block;
-        font-size: 0.85rem;
-        font-weight: 600;
-        color: var(--muted);
-        margin-bottom: 6px;
-        margin-top: 14px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin: 14px 0 6px;
       }
       input, textarea, select {
         width: 100%;
         background: var(--bg);
         color: var(--ink);
         border: 1px solid var(--border);
-        border-radius: 10px;
-        padding: 10px 12px;
+        border-radius: 12px;
+        padding: 12px 14px;
         font: inherit;
-        font-size: 0.95rem;
+        font-size: 0.98rem;
       }
       input:focus, textarea:focus, select:focus {
         outline: none;
         border-color: var(--blue);
       }
-      textarea {
-        min-height: 135px;
-        resize: vertical;
-      }
-      .row {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 12px;
-      }
-      .meta-bar {
+      textarea { min-height: 150px; resize: vertical; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
+      .counter {
         display: flex;
         justify-content: space-between;
         color: var(--muted);
-        font-size: 0.82rem;
+        font-size: 0.84rem;
         margin-top: 6px;
       }
-      .actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
+      .big-btn {
+        width: 100%;
         margin-top: 18px;
-      }
-      button, .btn {
-        cursor: pointer;
+        padding: 14px 18px;
+        border-radius: 12px;
         border: none;
-        border-radius: 10px;
-        padding: 11px 16px;
-        font-weight: 700;
-        font-size: 0.92rem;
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 6px;
-      }
-      .btn-primary {
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 800;
         background: var(--blue);
         color: #061018;
       }
-      .btn-primary:hover {
-        filter: brightness(1.08);
-      }
-      .btn-secondary {
+      .big-btn:hover { filter: brightness(1.08); }
+      .mini-btn {
+        margin-top: 10px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        border: 1px solid var(--border);
         background: var(--panel-2);
         color: var(--ink);
-        border: 1px solid var(--border);
+        font-weight: 700;
+        font-size: 0.86rem;
+        cursor: pointer;
       }
-      .btn-secondary:hover {
-        border-color: var(--yellow);
-      }
-      .token-box {
-        margin-top: 18px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border);
-        font-size: 0.85rem;
-        color: var(--muted);
-      }
+      .mini-btn:hover { border-color: var(--yellow); }
       .status {
         margin-top: 12px;
-        padding: 10px 12px;
+        padding: 11px 13px;
         border-radius: 10px;
-        font-size: 0.88rem;
+        font-size: 0.9rem;
         display: none;
       }
       .status.ok {
@@ -209,12 +162,31 @@
         border: 1px solid var(--coral);
         color: var(--coral);
       }
+      .steps {
+        margin-top: 16px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+      .steps ol { padding-left: 18px; }
+      .steps li { margin: 4px 0; }
+      details {
+        margin-top: 16px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.84rem;
+        color: var(--muted);
+      }
+      summary { cursor: pointer; font-weight: 600; color: var(--muted); }
       .reel-item {
         background: var(--panel-2);
         border: 1px solid var(--border);
         border-radius: 14px;
         padding: 14px;
-        margin-bottom: 16px;
+        margin-bottom: 14px;
       }
       .reel-item video {
         width: 100%;
@@ -222,305 +194,194 @@
         border-radius: 10px;
         background: #000;
         display: block;
-        margin-bottom: 12px;
-      }
-      .reel-title {
-        font-weight: 700;
-        font-size: 1.05rem;
-        color: var(--ink);
-      }
-      .reel-meta {
-        font-size: 0.82rem;
-        color: var(--muted);
-        margin: 4px 0 10px;
-      }
-      .reel-script {
-        font-size: 0.85rem;
-        color: var(--muted);
-        background: var(--bg);
-        padding: 10px;
-        border-radius: 8px;
-        max-height: 92px;
-        overflow-y: auto;
         margin-bottom: 10px;
       }
-      .runs-list {
-        margin-top: 14px;
-        font-size: 0.84rem;
-      }
-      .run-row {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--border);
-      }
-      .run-row:last-child {
-        border-bottom: none;
-      }
-      .run-row a {
-        color: var(--blue);
+      .reel-title { font-weight: 800; font-size: 1.05rem; }
+      .reel-meta { font-size: 0.82rem; color: var(--muted); margin: 3px 0 10px; }
+      .dl-btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 9px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--ink);
         text-decoration: none;
-      }
-      .badge {
-        padding: 2px 8px;
-        border-radius: 999px;
-        font-size: 0.75rem;
         font-weight: 700;
-        background: rgba(244, 211, 94, 0.14);
-        color: var(--yellow);
+        font-size: 0.85rem;
       }
-      .badge.success {
-        background: rgba(131, 193, 103, 0.16);
-        color: var(--teal);
-      }
-      .badge.failure {
-        background: rgba(252, 98, 85, 0.16);
-        color: var(--coral);
-      }
+      .dl-btn:hover { border-color: var(--blue); }
     </style>
   </head>
   <body>
     <div class="grid-bg"></div>
     <div class="container">
       <header>
-        <div class="brand">
-          <h1>3B1B <span>Reels Studio</span></h1>
-          <p>GitHub Actions powered vertical video studio · 1080×1920 H.264 · Whisper word captions</p>
+        <div>
+          <h1>3B1B <span>Reels Maker</span></h1>
+          <p class="sub">Write a script → Pick a voice → Get a vertical video in English or Tamil.</p>
         </div>
-        <nav style="display:flex;flex-wrap:wrap;gap:10px;">
-          <a class="pill" style="border-color:var(--blue);color:var(--blue);" href="./index.html">Studio &amp; Gallery</a>
-          <a class="pill" href="./style.html">Customize Style</a>
-          <a
-            class="pill"
-            id="actions-link"
-            href="https://github.com/Viratvishnu13/reels-studio-3b1b/actions/workflows/render-reel.yml"
-            target="_blank"
-            rel="noopener"
-          >
-            GitHub Actions ↗
-          </a>
+        <nav>
+          <a class="pill active" href="./index.html">Make a Reel</a>
+          <a class="pill" href="./style.html">Pick a Look</a>
         </nav>
       </header>
 
       <div class="layout">
-        <!-- Left: Generate Form -->
+        <!-- Left: Super Simple Creator -->
         <section class="card">
-          <h2>Generate a New Reel</h2>
-          <label for="title">Title</label>
-          <input id="title" type="text" placeholder="e.g., Why Small Context Beats Huge Prompts" />
+          <h2>1. Write Your Video</h2>
+          <p class="step-hint">No API keys or coding needed. Works in English and Tamil (தமிழ்).</p>
 
-          <label for="script">Spoken Script</label>
+          <label for="title">Title</label>
+          <input id="title" type="text" placeholder="e.g., How AI Agents Work" />
+
+          <label for="script">Script (what the voice reads)</label>
           <textarea
             id="script"
-            placeholder="Paste a 95–145 word script (~35–50 s) in the Cleo Abram × Varun Mayya × Aevy TV style..."
+            placeholder="Paste your English or Tamil script here. Around 100–140 words makes a 45-second Short."
           ></textarea>
-          <div class="meta-bar">
+          <div class="counter">
             <span id="word-count">0 words</span>
-            <span id="est-duration">~0 s</span>
+            <span id="est-duration">~0 sec video</span>
           </div>
 
           <div class="row">
             <div>
-              <label for="voice">Edge TTS Voice</label>
+              <label for="voice">Voice</label>
               <select id="voice">
-                <option value="en-US-AndrewNeural">en-US-AndrewNeural (Crisp Male)</option>
-                <option value="en-US-AvaNeural">en-US-AvaNeural (Warm Female)</option>
-                <option value="en-US-BrianNeural">en-US-BrianNeural (Clear Male)</option>
-                <option value="en-IN-PrabhatNeural">en-IN-PrabhatNeural (Indian Male)</option>
-                <option value="en-IN-NeerjaNeural">en-IN-NeerjaNeural (Indian Female)</option>
+                <option value="English - Male">English - Male</option>
+                <option value="English - Female">English - Female</option>
+                <option value="Tamil - Male">Tamil - Male (தமிழ்)</option>
+                <option value="Tamil - Female">Tamil - Female (தமிழ்)</option>
               </select>
             </div>
             <div>
-              <label for="rate">Speaking Rate</label>
-              <select id="rate">
-                <option value="+8%">+8% (Sweet spot ~165 WPM)</option>
-                <option value="+0%">+0% (Normal)</option>
-                <option value="+12%">+12% (Fast Shorts pace)</option>
-                <option value="-5%">-5% (Measured)</option>
+              <label for="theme">Video Look</label>
+              <select id="theme">
+                <option value="3B1B Blue">3B1B Blue</option>
+                <option value="Sunset Gold">Sunset Gold</option>
+                <option value="Neon Teal">Neon Teal</option>
+                <option value="Chalk Classic">Chalk Classic</option>
               </select>
             </div>
           </div>
 
-          <div class="row">
-            <div>
-              <label for="accent">Primary Accent Color</label>
-              <input id="accent" type="color" value="#58C4DD" style="height: 44px; padding: 4px" />
-            </div>
-            <div>
-              <label for="eyebrow">Top Header Label</label>
-              <input id="eyebrow" type="text" value="3B1B REELS STUDIO" />
-            </div>
-          </div>
-
-          <div class="actions">
-            <button class="btn-primary" id="btn-trigger" type="button">Trigger GitHub Action</button>
-            <button class="btn-secondary" id="btn-copy-open" type="button">Copy Script &amp; Open Actions</button>
-          </div>
+          <button class="big-btn" id="btn-go" type="button">Copy Script &amp; Make Video →</button>
           <div id="status" class="status"></div>
 
-          <div class="token-box">
-            <details>
-              <summary style="cursor: pointer; font-weight: 600; color: var(--ink)">
-                Direct Trigger Settings (optional fine-grained GitHub Token)
-              </summary>
-              <p style="margin-top: 8px">
-                Stored only in your browser's <code>localStorage</code>. Needs <code>Actions: Read &amp; Write</code> on
-                <code>Viratvishnu13/reels-studio-3b1b</code>.
-              </p>
-              <div class="row" style="margin-top: 8px">
-                <input id="repo" type="text" value="Viratvishnu13/reels-studio-3b1b" />
-                <input id="gh-token" type="password" placeholder="github_pat_..." />
-              </div>
-              <div class="actions" style="margin-top: 10px">
-                <button class="btn-secondary" id="btn-save-token" type="button">Save Token</button>
-                <button class="btn-secondary" id="btn-refresh-runs" type="button">Refresh Runs</button>
-              </div>
-            </details>
-            <div id="runs" class="runs-list"></div>
+          <div class="steps">
+            <strong>How it works (no password/token needed!):</strong>
+            <ol>
+              <li>Click the blue button above — your script is copied automatically.</li>
+              <li>On the GitHub page that opens, click <strong>Run workflow</strong>.</li>
+              <li>Paste your script, pick your voice, and click green <strong>Run workflow</strong>.</li>
+              <li>Wait ~3 minutes — your video shows up right here in <strong>Your Videos</strong>!</li>
+            </ol>
           </div>
+
+          <details>
+            <summary>Optional: One-click start from this page (for repo owner)</summary>
+            <p style="margin-top: 8px">
+              Because this is a public website, GitHub never lets a webpage read GitHub Secrets directly.
+              If you want to skip opening GitHub, paste a fine-grained token (only <code>Actions: Read &amp; Write</code>) here — it stays only inside <em>your</em> browser.
+            </p>
+            <input id="gh-token" type="password" placeholder="github_pat_..." style="margin-top: 8px" />
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="mini-btn" id="btn-save-token" type="button">Save in Browser</button>
+              <button class="mini-btn" id="btn-direct-run" type="button">Start Directly</button>
+            </div>
+          </details>
         </section>
 
-        <!-- Right: Rendered Gallery -->
+        <!-- Right: Video Gallery -->
         <section class="card">
-          <h2>Rendered Reels Gallery</h2>
-          <div id="gallery">Loading gallery...</div>
+          <h2>Your Videos</h2>
+          <p class="step-hint">Watch or download every finished reel right here.</p>
+          <div id="gallery">Loading videos...</div>
         </section>
       </div>
     </div>
 
     <script>
-      const WORKFLOW_FILE = "render-reel.yml";
-      const repoInput = document.getElementById("repo");
-      const tokenInput = document.getElementById("gh-token");
-      const statusEl = document.getElementById("status");
+      const REPO = "Viratvishnu13/reels-studio-3b1b";
+      const WORKFLOW = "render-reel.yml";
       const scriptEl = document.getElementById("script");
-      const wordCountEl = document.getElementById("word-count");
-      const estDurEl = document.getElementById("est-duration");
+      const titleEl = document.getElementById("title");
+      const voiceEl = document.getElementById("voice");
+      const themeEl = document.getElementById("theme");
+      const tokenEl = document.getElementById("gh-token");
+      const statusEl = document.getElementById("status");
 
-      const savedRepo = localStorage.getItem("rs_repo");
-      const savedToken = localStorage.getItem("rs_token");
-      if (savedRepo) repoInput.value = savedRepo;
-      if (savedToken) tokenInput.value = savedToken;
-
-      let customStyle = {};
+      // Load saved defaults from Pick a Look page
       try {
-        customStyle = JSON.parse(localStorage.getItem("rs_style") || "{}") || {};
+        const saved = JSON.parse(localStorage.getItem("rs_simple_style") || "{}");
+        if (saved.theme) themeEl.value = saved.theme;
+        if (saved.voice) voiceEl.value = saved.voice;
       } catch (_) {}
-      if (customStyle.accentColor) document.getElementById("accent").value = customStyle.accentColor;
-      if (customStyle.eyebrow) document.getElementById("eyebrow").value = customStyle.eyebrow;
-      if (customStyle.voice) document.getElementById("voice").value = customStyle.voice;
-      if (customStyle.rate) document.getElementById("rate").value = customStyle.rate;
+      const savedToken = localStorage.getItem("rs_token");
+      if (savedToken) tokenEl.value = savedToken;
 
-      function setStatus(msg, ok = true) {
+      function showStatus(msg, ok = true) {
         statusEl.className = "status " + (ok ? "ok" : "err");
         statusEl.textContent = msg;
       }
 
       scriptEl.addEventListener("input", () => {
         const words = scriptEl.value.trim() ? scriptEl.value.trim().split(/\s+/).length : 0;
-        const sec = Math.round((words / 165) * 60);
-        wordCountEl.textContent = `${words} words`;
-        estDurEl.textContent = `~${sec} s`;
+        const sec = Math.round((words / 160) * 60);
+        document.getElementById("word-count").textContent = `${words} words`;
+        document.getElementById("est-duration").textContent = `~${sec} sec video`;
+      });
+
+      document.getElementById("btn-go").addEventListener("click", async () => {
+        const text = scriptEl.value.trim();
+        if (!text) {
+          showStatus("Write or paste a script first!", false);
+          return;
+        }
+        try {
+          await navigator.clipboard.writeText(text);
+        } catch (_) {}
+        window.open(`https://github.com/${REPO}/actions/workflows/${WORKFLOW}`, "_blank", "noopener");
+        showStatus("Script copied! On GitHub, click 'Run workflow', paste your script, and hit go.");
       });
 
       document.getElementById("btn-save-token").addEventListener("click", () => {
-        localStorage.setItem("rs_repo", repoInput.value.trim());
-        localStorage.setItem("rs_token", tokenInput.value.trim());
-        setStatus("Saved token and repository locally in this browser.");
-        loadRuns();
+        localStorage.setItem("rs_token", tokenEl.value.trim());
+        showStatus("Saved token only inside this browser.");
       });
 
-      document.getElementById("btn-copy-open").addEventListener("click", async () => {
-        const text = scriptEl.value.trim();
-        if (text) {
-          try {
-            await navigator.clipboard.writeText(text);
-          } catch (_) {}
-        }
-        const url = `https://github.com/${repoInput.value.trim()}/actions/workflows/${WORKFLOW_FILE}`;
-        window.open(url, "_blank", "noopener");
-        setStatus("Copied script to clipboard and opened GitHub Actions.");
-      });
-
-      document.getElementById("btn-trigger").addEventListener("click", async () => {
-        const repo = repoInput.value.trim();
-        const token = tokenInput.value.trim();
-        const title = document.getElementById("title").value.trim();
+      document.getElementById("btn-direct-run").addEventListener("click", async () => {
+        const token = tokenEl.value.trim();
+        const title = titleEl.value.trim();
         const script = scriptEl.value.trim();
-        if (!title || !script) {
-          setStatus("Please enter both a Title and a Spoken Script.", false);
-          return;
-        }
-        if (!token) {
-          setStatus("Add a fine-grained PAT under Direct Trigger Settings, or click 'Copy Script & Open Actions'.", false);
-          return;
-        }
-        try {
-          const resp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
-            method: "POST",
-            headers: {
-              Authorization: `Bearer ${token}`,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              ref: "main",
-              inputs: {
-                title,
-                script,
-                voice: document.getElementById("voice").value,
-                rate: document.getElementById("rate").value,
-                accent: document.getElementById("accent").value,
-                eyebrow: document.getElementById("eyebrow").value.trim() || "3B1B REELS STUDIO",
-                highlight: customStyle.highlightColor || "#F4D35E",
-                bg_color: customStyle.bgColor || "#0B0E14",
-                caption_size: String(customStyle.captionSize || 56),
-                words_per_chunk: String(customStyle.wordsPerChunk || 4),
-              },
-            }),
-          });
-          if (resp.status === 204) {
-            setStatus("Workflow triggered! It usually takes 2–4 minutes. Watch progress below.");
-            setTimeout(loadRuns, 3000);
-          } else {
-            const err = await resp.text();
-            setStatus(`GitHub API error (${resp.status}): ${err}`, false);
-          }
-        } catch (e) {
-          setStatus(`Network error: ${e.message}`, false);
-        }
-      });
-
-      async function loadRuns() {
-        const repo = repoInput.value.trim();
-        const token = tokenInput.value.trim();
-        const runsEl = document.getElementById("runs");
-        if (!token) {
-          runsEl.innerHTML = "";
-          return;
-        }
+        if (!token) return showStatus("Paste a GitHub token above first.", false);
+        if (!title || !script) return showStatus("Add a Title and Script first.", false);
         try {
           const resp = await fetch(
-            `https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=5`,
-            { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+            `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
+            {
+              method: "POST",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.github+json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                ref: "main",
+                inputs: { title, script, voice: voiceEl.value, theme: themeEl.value },
+              }),
+            }
           );
-          if (!resp.ok) return;
-          const data = await resp.json();
-          const runs = data.workflow_runs || [];
-          runsEl.innerHTML = runs
-            .map((r) => {
-              const cls = r.conclusion === "success" ? "success" : r.conclusion === "failure" ? "failure" : "";
-              const label = r.conclusion || r.status;
-              return `<div class="run-row">
-                <a href="${r.html_url}" target="_blank" rel="noopener">Run #${r.run_number}</a>
-                <span class="badge ${cls}">${label}</span>
-              </div>`;
-            })
-            .join("");
-        } catch (_) {}
-      }
-      document.getElementById("btn-refresh-runs").addEventListener("click", loadRuns);
+          if (resp.status === 204) {
+            showStatus("Started! Your video will appear in 'Your Videos' in ~3 minutes.");
+          } else {
+            showStatus(`Could not start (${resp.status}). Check that the token has Actions write permission.`, false);
+          }
+        } catch (e) {
+          showStatus(`Error: ${e.message}`, false);
+        }
+      });
 
       async function loadGallery() {
         const el = document.getElementById("gallery");
@@ -528,7 +389,7 @@
           const resp = await fetch("./gallery.json?t=" + Date.now());
           const items = await resp.json();
           if (!items.length) {
-            el.textContent = "No rendered reels yet.";
+            el.textContent = "No videos yet — make your first one!";
             return;
           }
           el.innerHTML = items
@@ -538,18 +399,16 @@
                 <video controls playsinline preload="metadata" src="./${item.video}"></video>
                 <div class="reel-title">${item.title}</div>
                 <div class="reel-meta">${item.duration}s · ${item.size_mb} MB · ${item.voice}</div>
-                <div class="reel-script">${item.script}</div>
-                <a class="btn btn-secondary" href="./${item.video}" download="${item.filename}">Download MP4</a>
+                <a class="dl-btn" href="./${item.video}" download="${item.filename}">Download Video</a>
               </div>`
             )
             .join("");
-        } catch (e) {
-          el.textContent = "Could not load gallery.json yet.";
+        } catch (_) {
+          el.textContent = "Could not load videos yet.";
         }
       }
 
       loadGallery();
-      loadRuns();
     </script>
   </body>
 </html>

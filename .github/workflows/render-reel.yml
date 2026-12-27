@@ -1,63 +1,37 @@
-name: Render 3B1B Reel
+name: Make a Reel
 
 on:
   workflow_dispatch:
     inputs:
       title:
-        description: "Reel title"
+        description: "Video title"
         required: true
         type: string
-        default: "Why Small Context Beats Huge Prompts"
+        default: "Why AI Agents Need a Harness"
       script:
-        description: "Spoken narration script (95-145 words recommended)"
+        description: "What the voice should say (paste your script here)"
         required: true
         type: string
       voice:
-        description: "Edge TTS voice"
+        description: "Pick a voice"
+        required: true
+        type: choice
+        default: "English - Male"
+        options:
+          - "English - Male"
+          - "English - Female"
+          - "Tamil - Male"
+          - "Tamil - Female"
+      theme:
+        description: "Pick a look"
         required: false
         type: choice
-        default: "en-US-AndrewNeural"
+        default: "3B1B Blue"
         options:
-          - "en-US-AndrewNeural"
-          - "en-US-AvaNeural"
-          - "en-US-BrianNeural"
-          - "en-IN-PrabhatNeural"
-          - "en-IN-NeerjaNeural"
-      rate:
-        description: "Speaking rate"
-        required: false
-        type: string
-        default: "+8%"
-      accent:
-        description: "Primary hex accent color"
-        required: false
-        type: string
-        default: "#58C4DD"
-      eyebrow:
-        description: "Header label"
-        required: false
-        type: string
-        default: "3B1B REELS STUDIO"
-      highlight:
-        description: "Active-word highlight hex color"
-        required: false
-        type: string
-        default: "#F4D35E"
-      bg_color:
-        description: "Background hex color"
-        required: false
-        type: string
-        default: "#0B0E14"
-      caption_size:
-        description: "Caption font size in px (40-72)"
-        required: false
-        type: string
-        default: "56"
-      words_per_chunk:
-        description: "Words per caption chunk (2-6)"
-        required: false
-        type: string
-        default: "4"
+          - "3B1B Blue"
+          - "Sunset Gold"
+          - "Neon Teal"
+          - "Chalk Classic"
 
 permissions:
   contents: write
@@ -82,10 +56,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install FFmpeg
+      - name: Install FFmpeg and Tamil fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core
 
       - name: Install Python dependencies (edge-tts, whisper, numpy)
         run: |
@@ -96,41 +70,28 @@ jobs:
       - name: Install HyperFrames
         run: npm install -g hyperframes@0.10.74
 
-      - name: Generate and render reel
+      - name: Make the reel
         env:
           REEL_TITLE: ${{ inputs.title }}
           REEL_SCRIPT: ${{ inputs.script }}
           REEL_VOICE: ${{ inputs.voice }}
-          REEL_RATE: ${{ inputs.rate }}
-          REEL_ACCENT: ${{ inputs.accent }}
-          REEL_EYEBROW: ${{ inputs.eyebrow }}
-          REEL_HIGHLIGHT: ${{ inputs.highlight }}
-          REEL_BG: ${{ inputs.bg_color }}
-          REEL_CAP_SIZE: ${{ inputs.caption_size }}
-          REEL_WORDS: ${{ inputs.words_per_chunk }}
+          REEL_THEME: ${{ inputs.theme }}
         run: |
           python3 scripts/generate_reel.py \
             --title "$REEL_TITLE" \
             --script "$REEL_SCRIPT" \
             --voice "$REEL_VOICE" \
-            --rate "$REEL_RATE" \
-            --accent "$REEL_ACCENT" \
-            --highlight "$REEL_HIGHLIGHT" \
-            --bg-color "$REEL_BG" \
-            --caption-size "$REEL_CAP_SIZE" \
-            --words-per-chunk "$REEL_WORDS" \
-            --eyebrow "$REEL_EYEBROW" \
-            --whisper-model base.en \
+            --theme "$REEL_THEME" \
             --update-gallery
 
-      - name: Upload rendered MP4 artifact
+      - name: Upload video download
         uses: actions/upload-artifact@v4
         with:
           name: rendered-reel
           path: export/reel-*.mp4
           retention-days: 30
 
-      - name: Commit rendered reel and updated gallery
+      - name: Save video to gallery
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -138,7 +99,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "Render reel: ${{ inputs.title }}"
+            git commit -m "New reel: ${{ inputs.title }}"
             git push
           fi
 
