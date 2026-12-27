@@ -288,15 +288,19 @@
           <h1>3B1B <span>Reels Studio</span></h1>
           <p>GitHub Actions powered vertical video studio · 1080×1920 H.264 · Whisper word captions</p>
         </div>
-        <a
-          class="pill"
-          id="actions-link"
-          href="https://github.com/Viratvishnu13/reels-studio-3b1b/actions/workflows/render-reel.yml"
-          target="_blank"
-          rel="noopener"
-        >
-          Open GitHub Actions ↗
-        </a>
+        <nav style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a class="pill" style="border-color:var(--blue);color:var(--blue);" href="./index.html">Studio &amp; Gallery</a>
+          <a class="pill" href="./style.html">Customize Style</a>
+          <a
+            class="pill"
+            id="actions-link"
+            href="https://github.com/Viratvishnu13/reels-studio-3b1b/actions/workflows/render-reel.yml"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub Actions ↗
+          </a>
+        </nav>
       </header>
 
       <div class="layout">
@@ -399,6 +403,15 @@
       if (savedRepo) repoInput.value = savedRepo;
       if (savedToken) tokenInput.value = savedToken;
 
+      let customStyle = {};
+      try {
+        customStyle = JSON.parse(localStorage.getItem("rs_style") || "{}") || {};
+      } catch (_) {}
+      if (customStyle.accentColor) document.getElementById("accent").value = customStyle.accentColor;
+      if (customStyle.eyebrow) document.getElementById("eyebrow").value = customStyle.eyebrow;
+      if (customStyle.voice) document.getElementById("voice").value = customStyle.voice;
+      if (customStyle.rate) document.getElementById("rate").value = customStyle.rate;
+
       function setStatus(msg, ok = true) {
         statusEl.className = "status " + (ok ? "ok" : "err");
         statusEl.textContent = msg;
@@ -460,6 +473,10 @@
                 rate: document.getElementById("rate").value,
                 accent: document.getElementById("accent").value,
                 eyebrow: document.getElementById("eyebrow").value.trim() || "3B1B REELS STUDIO",
+                highlight: customStyle.highlightColor || "#F4D35E",
+                bg_color: customStyle.bgColor || "#0B0E14",
+                caption_size: String(customStyle.captionSize || 56),
+                words_per_chunk: String(customStyle.wordsPerChunk || 4),
               },
             }),
           });

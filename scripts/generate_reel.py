@@ -219,16 +219,25 @@ def render_html_composition(
     title: str,
     eyebrow: str,
     accent: str,
+    highlight: str = "#F4D35E",
+    bg_color: str = "#0B0E14",
+    caption_size: int = 56,
+    words_per_chunk: int = 4,
+    grid_opacity: float = 0.06,
     words: list[dict[str, Any]],
     beats: list[dict[str, Any]],
     total_duration: float,
     out_html: Path,
 ) -> None:
-    captions_json = json.dumps(chunk_words(words, max_words=4), ensure_ascii=False)
+    captions_json = json.dumps(chunk_words(words, max_words=max(2, min(6, words_per_chunk))), ensure_ascii=False)
     beats_json = json.dumps(beats, ensure_ascii=False)
     safe_title = html.escape(title)
     safe_eyebrow = html.escape(eyebrow.upper())
     safe_accent = accent if re.fullmatch(r"#[0-9a-fA-F]{6}", accent) else "#58C4DD"
+    safe_highlight = highlight if re.fullmatch(r"#[0-9a-fA-F]{6}", highlight) else "#F4D35E"
+    safe_bg = bg_color if re.fullmatch(r"#[0-9a-fA-F]{6}", bg_color) else "#0B0E14"
+    safe_cap_size = max(40, min(72, int(caption_size)))
+    safe_grid = max(0.0, min(0.25, float(grid_opacity)))
 
     html_doc = f"""<!doctype html>
 <html lang="en" data-resolution="portrait">
@@ -238,10 +247,10 @@ def render_html_composition(
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
       :root {{
-        --bg: #0B0E14;
+        --bg: {safe_bg};
         --bg-vignette: #151C28;
         --blue: {safe_accent};
-        --yellow: #F4D35E;
+        --yellow: {safe_highlight};
         --teal: #83C167;
         --coral: #FC6255;
         --neutral: #C8D1DC;
@@ -268,8 +277,8 @@ def render_html_composition(
         position: absolute;
         inset: 0;
         background-image:
-          linear-gradient(to right, rgba(255,255,255,0.055) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(255,255,255,0.055) 1px, transparent 1px);
+          linear-gradient(to right, rgba(255,255,255,{safe_grid:.3f}) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255,255,255,{safe_grid:.3f}) 1px, transparent 1px);
         background-size: 90px 90px;
         opacity: 0.9;
       }}
@@ -346,7 +355,7 @@ def render_html_composition(
         text-align: center;
       }}
       #caption-text {{
-        font-size: 56px;
+        font-size: {safe_cap_size}px;
         font-weight: 700;
         line-height: 1.18;
         color: var(--ink);
@@ -490,6 +499,11 @@ def main() -> int:
     parser.add_argument("--voice", default="en-US-AndrewNeural", help="Edge TTS voice.")
     parser.add_argument("--rate", default="+8%", help="Edge TTS speaking rate.")
     parser.add_argument("--accent", default="#58C4DD", help="Primary hex accent color.")
+    parser.add_argument("--highlight", default="#F4D35E", help="Active-word highlight hex color.")
+    parser.add_argument("--bg-color", default="#0B0E14", help="Background hex color.")
+    parser.add_argument("--caption-size", type=int, default=56, help="Caption font size in px (40-72).")
+    parser.add_argument("--words-per-chunk", type=int, default=4, help="Words per caption chunk (2-6).")
+    parser.add_argument("--grid-opacity", type=float, default=0.06, help="Grid opacity (0.0-0.25).")
     parser.add_argument("--eyebrow", default="3B1B REELS STUDIO", help="Small header label.")
     parser.add_argument("--whisper-model", default="base.en", help="Whisper model name.")
     parser.add_argument("--update-gallery", action="store_true", help="Update docs/gallery.json.")
@@ -540,6 +554,11 @@ def main() -> int:
         title=args.title,
         eyebrow=args.eyebrow,
         accent=args.accent,
+        highlight=args.highlight,
+        bg_color=args.bg_color,
+        caption_size=args.caption_size,
+        words_per_chunk=args.words_per_chunk,
+        grid_opacity=args.grid_opacity,
         words=words,
         beats=beats,
         total_duration=total_dur,

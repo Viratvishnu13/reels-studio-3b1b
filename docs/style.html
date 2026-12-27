@@ -1,0 +1,617 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customize Style — 3B1B Reels Studio</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --panel: #121824;
+        --panel-2: #171f2e;
+        --border: rgba(200, 209, 220, 0.16);
+        --blue: #58c4dd;
+        --yellow: #f4d35e;
+        --teal: #83c167;
+        --coral: #fc6255;
+        --ink: #eaeaea;
+        --muted: #9aa7b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background:
+          radial-gradient(circle at 20% 0%, #152033 0%, transparent 45%),
+          radial-gradient(circle at 80% 100%, #10201a 0%, transparent 45%),
+          var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+        min-height: 100vh;
+        line-height: 1.5;
+      }
+      .grid-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .container {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand h1 {
+        font-size: 1.7rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand h1 span {
+        color: var(--blue);
+      }
+      .brand p {
+        color: var(--muted);
+        font-size: 0.92rem;
+        margin-top: 4px;
+      }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--ink);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .pill.active {
+        border-color: var(--blue);
+        color: var(--blue);
+      }
+      .pill:hover {
+        border-color: var(--yellow);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 880px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: rgba(18, 24, 36, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .card h2 {
+        font-size: 1.15rem;
+        margin-bottom: 12px;
+      }
+      .presets {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .preset-btn {
+        background: var(--panel-2);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .preset-btn:hover {
+        border-color: var(--blue);
+      }
+      label {
+        display: block;
+        font-size: 0.84rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+        margin-top: 14px;
+      }
+      input[type="text"],
+      input[type="number"],
+      select {
+        width: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 9px 12px;
+        font: inherit;
+        font-size: 0.92rem;
+      }
+      input[type="color"] {
+        width: 100%;
+        height: 42px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 3px;
+        cursor: pointer;
+      }
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--blue);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .row-3 {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+      }
+      .val-tag {
+        color: var(--yellow);
+        font-weight: 700;
+        margin-left: 6px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-weight: 700;
+        font-size: 0.92rem;
+      }
+      .btn-primary {
+        background: var(--blue);
+        color: #061018;
+      }
+      .btn-secondary {
+        background: var(--panel-2);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        border-color: var(--yellow);
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        display: none;
+        background: rgba(131, 193, 103, 0.14);
+        border: 1px solid var(--teal);
+        color: var(--teal);
+      }
+
+      /* Live 9:16 Preview Phone */
+      .phone-wrap {
+        display: flex;
+        justify-content: center;
+      }
+      .preview-frame {
+        position: relative;
+        width: 315px;
+        height: 560px;
+        border-radius: 26px;
+        overflow: hidden;
+        border: 2px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+        background: #0b0e14;
+      }
+      .pv-grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 1) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 1) 1px, transparent 1px);
+        background-size: 28px 28px;
+        opacity: 0.06;
+        pointer-events: none;
+      }
+      .pv-eyebrow {
+        position: absolute;
+        top: 52px;
+        left: 20px;
+        right: 20px;
+        text-align: center;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        color: #c8d1dc;
+        opacity: 0.82;
+      }
+      .pv-card {
+        position: absolute;
+        left: 28px;
+        right: 28px;
+        top: 112px;
+        height: 230px;
+        border-radius: 14px;
+        border: 2px solid #58c4dd;
+        background: rgba(11, 14, 20, 0.78);
+        padding: 18px 16px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .pv-beat {
+        font-family: Georgia, serif;
+        font-style: italic;
+        font-size: 12px;
+        color: #f4d35e;
+      }
+      .pv-title {
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.25;
+        color: #eaeaea;
+      }
+      .pv-sub {
+        font-size: 10px;
+        font-weight: 600;
+        color: #58c4dd;
+      }
+      .pv-svg {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .pv-captions {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        top: 390px;
+        text-align: center;
+        font-size: 16px;
+        font-weight: 800;
+        color: #eaeaea;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.9);
+        line-height: 1.2;
+      }
+      .pv-progress {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 100%;
+        height: 4px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+      .pv-progress-fill {
+        height: 100%;
+        width: 58%;
+        background: linear-gradient(90deg, #58c4dd, #f4d35e);
+      }
+      pre {
+        margin-top: 14px;
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+        font-size: 0.78rem;
+        color: var(--muted);
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-bg"></div>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <h1>Style <span>Customizer</span></h1>
+          <p>Tune your 3Blue1Brown visual system live — saved automatically for GitHub Actions renders.</p>
+        </div>
+        <nav>
+          <a class="pill" href="./index.html">← Studio &amp; Gallery</a>
+          <a class="pill active" href="./style.html">Customize Style</a>
+          <a
+            class="pill"
+            href="https://github.com/Viratvishnu13/reels-studio-3b1b/blob/main/.agents/rules/reel-style.md"
+            target="_blank"
+            rel="noopener"
+          >
+            reel-style.md ↗
+          </a>
+        </nav>
+      </header>
+
+      <div class="layout">
+        <!-- Left: Controls -->
+        <section class="card">
+          <h2>Presets</h2>
+          <div class="presets">
+            <button class="preset-btn" type="button" data-preset="classic">Classic 3B1B</button>
+            <button class="preset-btn" type="button" data-preset="cleo">Cleo Bright Slate</button>
+            <button class="preset-btn" type="button" data-preset="cyber">Cyber Teal</button>
+            <button class="preset-btn" type="button" data-preset="minimal">Minimal Chalk</button>
+          </div>
+
+          <h2>Palette</h2>
+          <div class="row-3">
+            <div>
+              <label for="bg-color">Background</label>
+              <input id="bg-color" type="color" value="#0B0E14" />
+            </div>
+            <div>
+              <label for="accent-color">Primary Accent</label>
+              <input id="accent-color" type="color" value="#58C4DD" />
+            </div>
+            <div>
+              <label for="highlight-color">Active Word Highlight</label>
+              <input id="highlight-color" type="color" value="#F4D35E" />
+            </div>
+          </div>
+
+          <h2 style="margin-top: 20px">Typography &amp; Captions</h2>
+          <label for="eyebrow">Top Header Label</label>
+          <input id="eyebrow" type="text" value="3B1B REELS STUDIO" />
+
+          <div class="row">
+            <div>
+              <label for="caption-size">Caption Size <span class="val-tag" id="caption-size-val">56 px</span></label>
+              <input id="caption-size" type="range" min="40" max="72" value="56" />
+            </div>
+            <div>
+              <label for="words-per-chunk">Words per Caption <span class="val-tag" id="words-val">4</span></label>
+              <input id="words-per-chunk" type="range" min="2" max="6" value="4" />
+            </div>
+          </div>
+
+          <label for="grid-opacity">Background Grid Opacity <span class="val-tag" id="grid-val">6%</span></label>
+          <input id="grid-opacity" type="range" min="0" max="18" value="6" />
+
+          <h2 style="margin-top: 20px">Default Voice</h2>
+          <div class="row">
+            <div>
+              <label for="voice">Edge TTS Voice</label>
+              <select id="voice">
+                <option value="en-US-AndrewNeural">en-US-AndrewNeural (Crisp Male)</option>
+                <option value="en-US-AvaNeural">en-US-AvaNeural (Warm Female)</option>
+                <option value="en-US-BrianNeural">en-US-BrianNeural (Clear Male)</option>
+                <option value="en-IN-PrabhatNeural">en-IN-PrabhatNeural (Indian Male)</option>
+                <option value="en-IN-NeerjaNeural">en-IN-NeerjaNeural (Indian Female)</option>
+              </select>
+            </div>
+            <div>
+              <label for="rate">Speaking Rate</label>
+              <select id="rate">
+                <option value="+8%">+8% (Sweet spot ~165 WPM)</option>
+                <option value="+0%">+0% (Normal)</option>
+                <option value="+12%">+12% (Fast Shorts pace)</option>
+                <option value="-5%">-5% (Measured)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="btn-save" type="button">Save Style for Renders</button>
+            <button class="btn-secondary" id="btn-copy-json" type="button">Copy Style JSON</button>
+            <button class="btn-secondary" id="btn-reset" type="button">Reset Default</button>
+          </div>
+          <div id="status" class="status"></div>
+        </section>
+
+        <!-- Right: Live 9:16 Preview -->
+        <section class="card">
+          <h2>Live 9:16 Preview</h2>
+          <div class="phone-wrap">
+            <div class="preview-frame" id="pv-frame">
+              <div class="pv-grid" id="pv-grid"></div>
+              <svg class="pv-svg" viewBox="0 0 315 560">
+                <circle id="pv-orb-a" cx="62" cy="140" r="38" fill="none" stroke="#58C4DD" stroke-width="1.5" opacity="0.32" />
+                <circle id="pv-orb-b" cx="255" cy="340" r="46" fill="none" stroke="#83C167" stroke-width="1.5" opacity="0.25" />
+                <path
+                  id="pv-curve"
+                  d="M 18 355 C 95 345, 165 290, 225 200 C 260 148, 285 95, 300 50"
+                  fill="none"
+                  stroke="#58C4DD"
+                  stroke-width="2.5"
+                  opacity="0.32"
+                />
+              </svg>
+              <div class="pv-eyebrow" id="pv-eyebrow">3B1B REELS STUDIO</div>
+              <div class="pv-card" id="pv-card">
+                <div class="pv-beat" id="pv-beat">Beat 02 / 06</div>
+                <div class="pv-title">The compounding curve always crosses the straight line.</div>
+                <div class="pv-sub" id="pv-sub">Open vs Closed Harnesses</div>
+              </div>
+              <div class="pv-captions" id="pv-captions">
+                The <span id="pv-highlight" style="color: #f4d35e">open</span> harness wins.
+              </div>
+              <div class="pv-progress">
+                <div class="pv-progress-fill" id="pv-progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <pre id="json-preview"></pre>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const DEFAULTS = {
+        bgColor: "#0B0E14",
+        accentColor: "#58C4DD",
+        highlightColor: "#F4D35E",
+        eyebrow: "3B1B REELS STUDIO",
+        captionSize: 56,
+        wordsPerChunk: 4,
+        gridOpacity: 6,
+        voice: "en-US-AndrewNeural",
+        rate: "+8%",
+      };
+
+      const PRESETS = {
+        classic: { ...DEFAULTS },
+        cleo: {
+          ...DEFAULTS,
+          bgColor: "#101622",
+          accentColor: "#63B3ED",
+          highlightColor: "#F6E05E",
+          gridOpacity: 8,
+        },
+        cyber: {
+          ...DEFAULTS,
+          bgColor: "#061114",
+          accentColor: "#2EE6A6",
+          highlightColor: "#58C4DD",
+          gridOpacity: 10,
+        },
+        minimal: {
+          ...DEFAULTS,
+          bgColor: "#000000",
+          accentColor: "#EAEAEA",
+          highlightColor: "#F4D35E",
+          gridOpacity: 3,
+        },
+      };
+
+      const ids = {
+        bgColor: document.getElementById("bg-color"),
+        accentColor: document.getElementById("accent-color"),
+        highlightColor: document.getElementById("highlight-color"),
+        eyebrow: document.getElementById("eyebrow"),
+        captionSize: document.getElementById("caption-size"),
+        wordsPerChunk: document.getElementById("words-per-chunk"),
+        gridOpacity: document.getElementById("grid-opacity"),
+        voice: document.getElementById("voice"),
+        rate: document.getElementById("rate"),
+      };
+
+      function getStyle() {
+        return {
+          bgColor: ids.bgColor.value.toUpperCase(),
+          accentColor: ids.accentColor.value.toUpperCase(),
+          highlightColor: ids.highlightColor.value.toUpperCase(),
+          eyebrow: ids.eyebrow.value.trim() || "3B1B REELS STUDIO",
+          captionSize: Number(ids.captionSize.value),
+          wordsPerChunk: Number(ids.wordsPerChunk.value),
+          gridOpacity: Number(ids.gridOpacity.value),
+          voice: ids.voice.value,
+          rate: ids.rate.value,
+        };
+      }
+
+      function applyStyle(s) {
+        ids.bgColor.value = s.bgColor;
+        ids.accentColor.value = s.accentColor;
+        ids.highlightColor.value = s.highlightColor;
+        ids.eyebrow.value = s.eyebrow;
+        ids.captionSize.value = s.captionSize;
+        ids.wordsPerChunk.value = s.wordsPerChunk;
+        ids.gridOpacity.value = s.gridOpacity;
+        ids.voice.value = s.voice;
+        ids.rate.value = s.rate;
+        updatePreview();
+      }
+
+      function updatePreview() {
+        const s = getStyle();
+        document.getElementById("caption-size-val").textContent = `${s.captionSize} px`;
+        document.getElementById("words-val").textContent = String(s.wordsPerChunk);
+        document.getElementById("grid-val").textContent = `${s.gridOpacity}%`;
+
+        document.getElementById("pv-frame").style.background = s.bgColor;
+        document.getElementById("pv-grid").style.opacity = String(s.gridOpacity / 100);
+        document.getElementById("pv-eyebrow").textContent = s.eyebrow.toUpperCase();
+        document.getElementById("pv-card").style.borderColor = s.accentColor;
+        document.getElementById("pv-beat").style.color = s.highlightColor;
+        document.getElementById("pv-sub").style.color = s.accentColor;
+        document.getElementById("pv-orb-a").setAttribute("stroke", s.accentColor);
+        document.getElementById("pv-curve").setAttribute("stroke", s.accentColor);
+        document.getElementById("pv-progress-fill").style.background =
+          `linear-gradient(90deg, ${s.accentColor}, ${s.highlightColor})`;
+
+        const sampleWords = ["The", "open", "harness", "always", "wins", "over", "time."].slice(0, s.wordsPerChunk);
+        const capEl = document.getElementById("pv-captions");
+        capEl.style.fontSize = `${Math.round((s.captionSize / 1080) * 315)}px`;
+        capEl.innerHTML = sampleWords
+          .map((w, i) => (i === 1 ? `<span style="color:${s.highlightColor}">${w}</span>` : w))
+          .join(" ");
+
+        document.getElementById("json-preview").textContent = JSON.stringify(s, null, 2);
+      }
+
+      function showStatus(msg) {
+        const el = document.getElementById("status");
+        el.textContent = msg;
+        el.style.display = "block";
+      }
+
+      Object.values(ids).forEach((el) => el.addEventListener("input", updatePreview));
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyStyle(PRESETS[btn.dataset.preset]);
+          showStatus(`Loaded '${btn.textContent}' preset — click Save Style to apply to renders.`);
+        });
+      });
+
+      document.getElementById("btn-save").addEventListener("click", () => {
+        localStorage.setItem("rs_style", JSON.stringify(getStyle()));
+        showStatus("Saved! Return to Studio & Gallery — your next render will use this exact style.");
+      });
+
+      document.getElementById("btn-copy-json").addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(JSON.stringify(getStyle(), null, 2));
+          showStatus("Copied style JSON to clipboard.");
+        } catch (_) {
+          showStatus("Copy failed — select from the JSON preview box.");
+        }
+      });
+
+      document.getElementById("btn-reset").addEventListener("click", () => {
+        localStorage.removeItem("rs_style");
+        applyStyle(DEFAULTS);
+        showStatus("Reset to Classic 3B1B defaults.");
+      });
+
+      // Load saved style if present
+      try {
+        const saved = JSON.parse(localStorage.getItem("rs_style") || "null");
+        applyStyle(saved ? { ...DEFAULTS, ...saved } : DEFAULTS);
+      } catch (_) {
+        applyStyle(DEFAULTS);
+      }
+    </script>
+  </body>
+</html>

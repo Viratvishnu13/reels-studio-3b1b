@@ -38,6 +38,26 @@ on:
         required: false
         type: string
         default: "3B1B REELS STUDIO"
+      highlight:
+        description: "Active-word highlight hex color"
+        required: false
+        type: string
+        default: "#F4D35E"
+      bg_color:
+        description: "Background hex color"
+        required: false
+        type: string
+        default: "#0B0E14"
+      caption_size:
+        description: "Caption font size in px (40-72)"
+        required: false
+        type: string
+        default: "56"
+      words_per_chunk:
+        description: "Words per caption chunk (2-6)"
+        required: false
+        type: string
+        default: "4"
 
 permissions:
   contents: write
@@ -84,6 +104,10 @@ jobs:
           REEL_RATE: ${{ inputs.rate }}
           REEL_ACCENT: ${{ inputs.accent }}
           REEL_EYEBROW: ${{ inputs.eyebrow }}
+          REEL_HIGHLIGHT: ${{ inputs.highlight }}
+          REEL_BG: ${{ inputs.bg_color }}
+          REEL_CAP_SIZE: ${{ inputs.caption_size }}
+          REEL_WORDS: ${{ inputs.words_per_chunk }}
         run: |
           python3 scripts/generate_reel.py \
             --title "$REEL_TITLE" \
@@ -91,6 +115,10 @@ jobs:
             --voice "$REEL_VOICE" \
             --rate "$REEL_RATE" \
             --accent "$REEL_ACCENT" \
+            --highlight "$REEL_HIGHLIGHT" \
+            --bg-color "$REEL_BG" \
+            --caption-size "$REEL_CAP_SIZE" \
+            --words-per-chunk "$REEL_WORDS" \
             --eyebrow "$REEL_EYEBROW" \
             --whisper-model base.en \
             --update-gallery
