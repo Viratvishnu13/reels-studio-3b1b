@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>3B1B Reels Maker</title>
+    <script src="./config.js"></script>
     <style>
       :root {
         --bg: #0b0e14;
@@ -108,7 +109,7 @@
         outline: none;
         border-color: var(--blue);
       }
-      textarea { min-height: 150px; resize: vertical; }
+      textarea { min-height: 155px; resize: vertical; }
       .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
       @media (max-width: 500px) { .row { grid-template-columns: 1fr; } }
       .counter {
@@ -121,33 +122,22 @@
       .big-btn {
         width: 100%;
         margin-top: 18px;
-        padding: 14px 18px;
+        padding: 15px 18px;
         border-radius: 12px;
         border: none;
         cursor: pointer;
-        font-size: 1rem;
+        font-size: 1.04rem;
         font-weight: 800;
         background: var(--blue);
         color: #061018;
       }
       .big-btn:hover { filter: brightness(1.08); }
-      .mini-btn {
-        margin-top: 10px;
-        padding: 9px 14px;
-        border-radius: 10px;
-        border: 1px solid var(--border);
-        background: var(--panel-2);
-        color: var(--ink);
-        font-weight: 700;
-        font-size: 0.86rem;
-        cursor: pointer;
-      }
-      .mini-btn:hover { border-color: var(--yellow); }
+      .big-btn:disabled { opacity: 0.6; cursor: wait; }
       .status {
         margin-top: 12px;
         padding: 11px 13px;
         border-radius: 10px;
-        font-size: 0.9rem;
+        font-size: 0.92rem;
         display: none;
       }
       .status.ok {
@@ -162,25 +152,40 @@
         border: 1px solid var(--coral);
         color: var(--coral);
       }
-      .steps {
+      .runs {
         margin-top: 16px;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+        font-size: 0.86rem;
+      }
+      .run-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 6px 0;
+      }
+      .run-row a { color: var(--blue); text-decoration: none; font-weight: 600; }
+      .badge {
+        padding: 2px 9px;
+        border-radius: 999px;
+        font-size: 0.76rem;
+        font-weight: 700;
+        background: rgba(244, 211, 94, 0.15);
+        color: var(--yellow);
+      }
+      .badge.success { background: rgba(131, 193, 103, 0.16); color: var(--teal); }
+      .badge.failure { background: rgba(252, 98, 85, 0.16); color: var(--coral); }
+      .setup-note {
+        margin-top: 14px;
         background: var(--bg);
         border: 1px solid var(--border);
         border-radius: 12px;
         padding: 12px 14px;
-        font-size: 0.86rem;
+        font-size: 0.85rem;
         color: var(--muted);
+        display: none;
       }
-      .steps ol { padding-left: 18px; }
-      .steps li { margin: 4px 0; }
-      details {
-        margin-top: 16px;
-        padding-top: 14px;
-        border-top: 1px solid var(--border);
-        font-size: 0.84rem;
-        color: var(--muted);
-      }
-      summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+      .setup-note a { color: var(--yellow); }
       .reel-item {
         background: var(--panel-2);
         border: 1px solid var(--border);
@@ -218,7 +223,7 @@
       <header>
         <div>
           <h1>3B1B <span>Reels Maker</span></h1>
-          <p class="sub">Write a script → Pick a voice → Get a vertical video in English or Tamil.</p>
+          <p class="sub">Write a script → Pick a voice → Press one button.</p>
         </div>
         <nav>
           <a class="pill active" href="./index.html">Make a Reel</a>
@@ -227,10 +232,10 @@
       </header>
 
       <div class="layout">
-        <!-- Left: Super Simple Creator -->
+        <!-- Left: Single-Button Creator -->
         <section class="card">
-          <h2>1. Write Your Video</h2>
-          <p class="step-hint">No API keys or coding needed. Works in English and Tamil (தமிழ்).</p>
+          <h2>Make a Video</h2>
+          <p class="step-hint">Works in English and Tamil (தமிழ்). Zero setup on this page.</p>
 
           <label for="title">Title</label>
           <input id="title" type="text" placeholder="e.g., How AI Agents Work" />
@@ -238,7 +243,7 @@
           <label for="script">Script (what the voice reads)</label>
           <textarea
             id="script"
-            placeholder="Paste your English or Tamil script here. Around 100–140 words makes a 45-second Short."
+            placeholder="Paste your English or Tamil script here. Around 100–140 words makes a 45-second video."
           ></textarea>
           <div class="counter">
             <span id="word-count">0 words</span>
@@ -266,37 +271,27 @@
             </div>
           </div>
 
-          <button class="big-btn" id="btn-go" type="button">Copy Script &amp; Make Video →</button>
-          <div id="status" class="status"></div>
-
-          <div class="steps">
-            <strong>How it works (no password/token needed!):</strong>
-            <ol>
-              <li>Click the blue button above — your script is copied automatically.</li>
-              <li>On the GitHub page that opens, click <strong>Run workflow</strong>.</li>
-              <li>Paste your script, pick your voice, and click green <strong>Run workflow</strong>.</li>
-              <li>Wait ~3 minutes — your video shows up right here in <strong>Your Videos</strong>!</li>
-            </ol>
+          <div id="passcode-wrap" style="display:none">
+            <label for="passcode">Passcode</label>
+            <input id="passcode" type="password" placeholder="Enter passcode" />
           </div>
 
-          <details>
-            <summary>Optional: One-click start from this page (for repo owner)</summary>
-            <p style="margin-top: 8px">
-              Because this is a public website, GitHub never lets a webpage read GitHub Secrets directly.
-              If you want to skip opening GitHub, paste a fine-grained token (only <code>Actions: Read &amp; Write</code>) here — it stays only inside <em>your</em> browser.
-            </p>
-            <input id="gh-token" type="password" placeholder="github_pat_..." style="margin-top: 8px" />
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button class="mini-btn" id="btn-save-token" type="button">Save in Browser</button>
-              <button class="mini-btn" id="btn-direct-run" type="button">Start Directly</button>
-            </div>
-          </details>
+          <button class="big-btn" id="btn-make" type="button">Make Video →</button>
+          <div id="status" class="status"></div>
+          <div id="runs" class="runs" style="display:none"></div>
+
+          <div id="setup-note" class="setup-note">
+            <strong>One-time owner setup:</strong> Connect your free Cloudflare Worker URL in
+            <a href="https://github.com/Viratvishnu13/reels-studio-3b1b/blob/main/docs/config.js" target="_blank" rel="noopener">docs/config.js</a>
+            (<a href="https://github.com/Viratvishnu13/reels-studio-3b1b/blob/main/cloudflare-worker/README.md" target="_blank" rel="noopener">3-min guide</a>)
+            to make this button trigger renders directly. Until then, clicking it copies your script and opens GitHub Actions.
+          </div>
         </section>
 
         <!-- Right: Video Gallery -->
         <section class="card">
           <h2>Your Videos</h2>
-          <p class="step-hint">Watch or download every finished reel right here.</p>
+          <p class="step-hint">Finished videos appear here automatically.</p>
           <div id="gallery">Loading videos...</div>
         </section>
       </div>
@@ -305,12 +300,23 @@
     <script>
       const REPO = "Viratvishnu13/reels-studio-3b1b";
       const WORKFLOW = "render-reel.yml";
-      const scriptEl = document.getElementById("script");
+      const WORKER_URL = (window.REELS_WORKER_URL || "").trim().replace(/\/+$/, "");
+
       const titleEl = document.getElementById("title");
+      const scriptEl = document.getElementById("script");
       const voiceEl = document.getElementById("voice");
       const themeEl = document.getElementById("theme");
-      const tokenEl = document.getElementById("gh-token");
+      const passEl = document.getElementById("passcode");
+      const btnEl = document.getElementById("btn-make");
       const statusEl = document.getElementById("status");
+      const runsEl = document.getElementById("runs");
+
+      if (window.REELS_REQUIRE_PASSCODE && WORKER_URL) {
+        document.getElementById("passcode-wrap").style.display = "block";
+      }
+      if (!WORKER_URL) {
+        document.getElementById("setup-note").style.display = "block";
+      }
 
       // Load saved defaults from Pick a Look page
       try {
@@ -318,13 +324,33 @@
         if (saved.theme) themeEl.value = saved.theme;
         if (saved.voice) voiceEl.value = saved.voice;
       } catch (_) {}
-      const savedToken = localStorage.getItem("rs_token");
-      if (savedToken) tokenEl.value = savedToken;
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function safeHref(url, allowRelative = false) {
+        const raw = String(url ?? "").trim();
+        if (allowRelative && raw.startsWith("./") && !raw.includes("..")) return raw;
+        try {
+          const parsed = new URL(raw);
+          return parsed.protocol === "https:" ? parsed.href : "#";
+        } catch {
+          return "#";
+        }
+      }
 
       function showStatus(msg, ok = true) {
         statusEl.className = "status " + (ok ? "ok" : "err");
         statusEl.textContent = msg;
       }
+
+      let cooldownUntil = 0;
 
       scriptEl.addEventListener("input", () => {
         const words = scriptEl.value.trim() ? scriptEl.value.trim().split(/\s+/).length : 0;
@@ -333,55 +359,92 @@
         document.getElementById("est-duration").textContent = `~${sec} sec video`;
       });
 
-      document.getElementById("btn-go").addEventListener("click", async () => {
-        const text = scriptEl.value.trim();
-        if (!text) {
-          showStatus("Write or paste a script first!", false);
+      btnEl.addEventListener("click", async () => {
+        const now = Date.now();
+        if (now < cooldownUntil) {
+          const waitSec = Math.ceil((cooldownUntil - now) / 1000);
+          showStatus(`Hold on — wait ${waitSec}s before starting another video.`, false);
           return;
         }
-        try {
-          await navigator.clipboard.writeText(text);
-        } catch (_) {}
-        window.open(`https://github.com/${REPO}/actions/workflows/${WORKFLOW}`, "_blank", "noopener");
-        showStatus("Script copied! On GitHub, click 'Run workflow', paste your script, and hit go.");
-      });
 
-      document.getElementById("btn-save-token").addEventListener("click", () => {
-        localStorage.setItem("rs_token", tokenEl.value.trim());
-        showStatus("Saved token only inside this browser.");
-      });
-
-      document.getElementById("btn-direct-run").addEventListener("click", async () => {
-        const token = tokenEl.value.trim();
         const title = titleEl.value.trim();
         const script = scriptEl.value.trim();
-        if (!token) return showStatus("Paste a GitHub token above first.", false);
-        if (!title || !script) return showStatus("Add a Title and Script first.", false);
+        if (!title || !script) {
+          showStatus("Please enter both a Title and a Script!", false);
+          return;
+        }
+        if (script.length < 10 || script.length > 2500) {
+          showStatus("Script should be between 10 and 2,500 characters.", false);
+          return;
+        }
+
+        // If Cloudflare Worker is not connected yet, copy script and open GitHub Actions.
+        if (!WORKER_URL) {
+          try { await navigator.clipboard.writeText(script); } catch (_) {}
+          window.open(`https://github.com/${REPO}/actions/workflows/${WORKFLOW}`, "_blank", "noopener,noreferrer");
+          showStatus("Script copied! Click 'Run workflow' on GitHub, paste your script, and press go.");
+          return;
+        }
+
+        btnEl.disabled = true;
+        btnEl.textContent = "Starting video...";
         try {
-          const resp = await fetch(
-            `https://api.github.com/repos/${REPO}/actions/workflows/${WORKFLOW}/dispatches`,
-            {
-              method: "POST",
-              headers: {
-                Authorization: `Bearer ${token}`,
-                Accept: "application/vnd.github+json",
-                "Content-Type": "application/json",
-              },
-              body: JSON.stringify({
-                ref: "main",
-                inputs: { title, script, voice: voiceEl.value, theme: themeEl.value },
-              }),
-            }
-          );
-          if (resp.status === 204) {
-            showStatus("Started! Your video will appear in 'Your Videos' in ~3 minutes.");
+          const resp = await fetch(WORKER_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              title,
+              script,
+              voice: voiceEl.value,
+              theme: themeEl.value,
+              passcode: passEl.value.trim(),
+            }),
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.ok && data.ok) {
+            cooldownUntil = Date.now() + 30000;
+            const rem =
+              typeof data.remaining_this_hour === "number"
+                ? ` (${data.remaining_this_hour} left this hour)`
+                : "";
+            showStatus((data.message || "Video started! Check back in ~3 minutes.") + rem);
+            setTimeout(loadRuns, 3000);
           } else {
-            showStatus(`Could not start (${resp.status}). Check that the token has Actions write permission.`, false);
+            showStatus(data.error || `Could not start (${resp.status}).`, false);
           }
         } catch (e) {
-          showStatus(`Error: ${e.message}`, false);
+          showStatus(`Network error: ${e.message}`, false);
+        } finally {
+          btnEl.disabled = false;
+          btnEl.textContent = "Make Video →";
         }
       });
+
+      async function loadRuns() {
+        if (!WORKER_URL) return;
+        try {
+          const resp = await fetch(`${WORKER_URL}/status`);
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const runs = data.runs || [];
+          if (!runs.length) return;
+          runsEl.style.display = "block";
+          runsEl.innerHTML =
+            "<strong>Recent renders</strong>" +
+            runs
+              .map((r) => {
+                const cls = r.conclusion === "success" ? "success" : r.conclusion === "failure" ? "failure" : "";
+                const label = escapeHtml(r.conclusion || r.status || "pending");
+                const num = escapeHtml(r.run_number);
+                const href = escapeHtml(safeHref(r.html_url));
+                return `<div class="run-row">
+                  <a href="${href}" target="_blank" rel="noopener noreferrer">Video #${num}</a>
+                  <span class="badge ${cls}">${label}</span>
+                </div>`;
+              })
+              .join("");
+        } catch (_) {}
+      }
 
       async function loadGallery() {
         const el = document.getElementById("gallery");
@@ -393,15 +456,19 @@
             return;
           }
           el.innerHTML = items
-            .map(
-              (item) => `
+            .map((item) => {
+              const src = escapeHtml(safeHref(`./${item.video}`, true));
+              const dl = escapeHtml(item.filename || "reel.mp4");
+              const title = escapeHtml(item.title);
+              const meta = `${escapeHtml(item.duration)}s · ${escapeHtml(item.size_mb)} MB · ${escapeHtml(item.voice)}`;
+              return `
               <div class="reel-item">
-                <video controls playsinline preload="metadata" src="./${item.video}"></video>
-                <div class="reel-title">${item.title}</div>
-                <div class="reel-meta">${item.duration}s · ${item.size_mb} MB · ${item.voice}</div>
-                <a class="dl-btn" href="./${item.video}" download="${item.filename}">Download Video</a>
-              </div>`
-            )
+                <video controls playsinline preload="metadata" src="${src}"></video>
+                <div class="reel-title">${title}</div>
+                <div class="reel-meta">${meta}</div>
+                <a class="dl-btn" href="${src}" download="${dl}">Download Video</a>
+              </div>`;
+            })
             .join("");
         } catch (_) {
           el.textContent = "Could not load videos yet.";
@@ -409,6 +476,8 @@
       }
 
       loadGallery();
+      loadRuns();
+      if (WORKER_URL) setInterval(loadRuns, 15000);
     </script>
   </body>
 </html>

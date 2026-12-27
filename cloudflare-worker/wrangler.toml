@@ -1,0 +1,12 @@
+name = "reels-studio-worker"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+GITHUB_OWNER = "Viratvishnu13"
+GITHUB_REPO = "reels-studio-3b1b"
+WORKFLOW_FILE = "render-reel.yml"
+ALLOWED_ORIGIN = "https://viratvishnu13.github.io"
+RATE_LIMIT_MAX_PER_HOUR = "5"
+RATE_LIMIT_STATUS_PER_MIN = "30"
+GLOBAL_DAILY_LIMIT = "30"
