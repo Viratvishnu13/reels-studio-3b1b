@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3B1B Reels Studio — Web Generator</title>
+    <style>
+      :root {
+        --bg: #0b0e14;
+        --panel: #121824;
+        --panel-2: #171f2e;
+        --border: rgba(200, 209, 220, 0.16);
+        --blue: #58c4dd;
+        --yellow: #f4d35e;
+        --teal: #83c167;
+        --coral: #fc6255;
+        --ink: #eaeaea;
+        --muted: #9aa7b8;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        background:
+          radial-gradient(circle at 20% 0%, #152033 0%, transparent 45%),
+          radial-gradient(circle at 80% 100%, #10201a 0%, transparent 45%),
+          var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "DejaVu Sans", sans-serif;
+        min-height: 100vh;
+        line-height: 1.5;
+      }
+      .grid-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 64px 64px;
+      }
+      .container {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 32px 20px 64px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .brand h1 {
+        font-size: 1.75rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .brand h1 span {
+        color: var(--blue);
+      }
+      .brand p {
+        color: var(--muted);
+        font-size: 0.95rem;
+        margin-top: 4px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--yellow);
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .pill:hover {
+        border-color: var(--blue);
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 24px;
+        align-items: start;
+      }
+      @media (max-width: 880px) {
+        .layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      .card {
+        background: rgba(18, 24, 36, 0.92);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 22px;
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+      }
+      .card h2 {
+        font-size: 1.15rem;
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      label {
+        display: block;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--muted);
+        margin-bottom: 6px;
+        margin-top: 14px;
+      }
+      input, textarea, select {
+        width: 100%;
+        background: var(--bg);
+        color: var(--ink);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font: inherit;
+        font-size: 0.95rem;
+      }
+      input:focus, textarea:focus, select:focus {
+        outline: none;
+        border-color: var(--blue);
+      }
+      textarea {
+        min-height: 135px;
+        resize: vertical;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      .meta-bar {
+        display: flex;
+        justify-content: space-between;
+        color: var(--muted);
+        font-size: 0.82rem;
+        margin-top: 6px;
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 18px;
+      }
+      button, .btn {
+        cursor: pointer;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 16px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+      }
+      .btn-primary {
+        background: var(--blue);
+        color: #061018;
+      }
+      .btn-primary:hover {
+        filter: brightness(1.08);
+      }
+      .btn-secondary {
+        background: var(--panel-2);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+      .btn-secondary:hover {
+        border-color: var(--yellow);
+      }
+      .token-box {
+        margin-top: 18px;
+        padding-top: 14px;
+        border-top: 1px solid var(--border);
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+      .status {
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        font-size: 0.88rem;
+        display: none;
+      }
+      .status.ok {
+        display: block;
+        background: rgba(131, 193, 103, 0.14);
+        border: 1px solid var(--teal);
+        color: var(--teal);
+      }
+      .status.err {
+        display: block;
+        background: rgba(252, 98, 85, 0.14);
+        border: 1px solid var(--coral);
+        color: var(--coral);
+      }
+      .reel-item {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px;
+        margin-bottom: 16px;
+      }
+      .reel-item video {
+        width: 100%;
+        max-height: 460px;
+        border-radius: 10px;
+        background: #000;
+        display: block;
+        margin-bottom: 12px;
+      }
+      .reel-title {
+        font-weight: 700;
+        font-size: 1.05rem;
+        color: var(--ink);
+      }
+      .reel-meta {
+        font-size: 0.82rem;
+        color: var(--muted);
+        margin: 4px 0 10px;
+      }
+      .reel-script {
+        font-size: 0.85rem;
+        color: var(--muted);
+        background: var(--bg);
+        padding: 10px;
+        border-radius: 8px;
+        max-height: 92px;
+        overflow-y: auto;
+        margin-bottom: 10px;
+      }
+      .runs-list {
+        margin-top: 14px;
+        font-size: 0.84rem;
+      }
+      .run-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .run-row:last-child {
+        border-bottom: none;
+      }
+      .run-row a {
+        color: var(--blue);
+        text-decoration: none;
+      }
+      .badge {
+        padding: 2px 8px;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: rgba(244, 211, 94, 0.14);
+        color: var(--yellow);
+      }
+      .badge.success {
+        background: rgba(131, 193, 103, 0.16);
+        color: var(--teal);
+      }
+      .badge.failure {
+        background: rgba(252, 98, 85, 0.16);
+        color: var(--coral);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grid-bg"></div>
+    <div class="container">
+      <header>
+        <div class="brand">
+          <h1>3B1B <span>Reels Studio</span></h1>
+          <p>GitHub Actions powered vertical video studio · 1080×1920 H.264 · Whisper word captions</p>
+        </div>
+        <a
+          class="pill"
+          id="actions-link"
+          href="https://github.com/Viratvishnu13/reels-studio-3b1b/actions/workflows/render-reel.yml"
+          target="_blank"
+          rel="noopener"
+        >
+          Open GitHub Actions ↗
+        </a>
+      </header>
+
+      <div class="layout">
+        <!-- Left: Generate Form -->
+        <section class="card">
+          <h2>Generate a New Reel</h2>
+          <label for="title">Title</label>
+          <input id="title" type="text" placeholder="e.g., Why Small Context Beats Huge Prompts" />
+
+          <label for="script">Spoken Script</label>
+          <textarea
+            id="script"
+            placeholder="Paste a 95–145 word script (~35–50 s) in the Cleo Abram × Varun Mayya × Aevy TV style..."
+          ></textarea>
+          <div class="meta-bar">
+            <span id="word-count">0 words</span>
+            <span id="est-duration">~0 s</span>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="voice">Edge TTS Voice</label>
+              <select id="voice">
+                <option value="en-US-AndrewNeural">en-US-AndrewNeural (Crisp Male)</option>
+                <option value="en-US-AvaNeural">en-US-AvaNeural (Warm Female)</option>
+                <option value="en-US-BrianNeural">en-US-BrianNeural (Clear Male)</option>
+                <option value="en-IN-PrabhatNeural">en-IN-PrabhatNeural (Indian Male)</option>
+                <option value="en-IN-NeerjaNeural">en-IN-NeerjaNeural (Indian Female)</option>
+              </select>
+            </div>
+            <div>
+              <label for="rate">Speaking Rate</label>
+              <select id="rate">
+                <option value="+8%">+8% (Sweet spot ~165 WPM)</option>
+                <option value="+0%">+0% (Normal)</option>
+                <option value="+12%">+12% (Fast Shorts pace)</option>
+                <option value="-5%">-5% (Measured)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label for="accent">Primary Accent Color</label>
+              <input id="accent" type="color" value="#58C4DD" style="height: 44px; padding: 4px" />
+            </div>
+            <div>
+              <label for="eyebrow">Top Header Label</label>
+              <input id="eyebrow" type="text" value="3B1B REELS STUDIO" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn-primary" id="btn-trigger" type="button">Trigger GitHub Action</button>
+            <button class="btn-secondary" id="btn-copy-open" type="button">Copy Script &amp; Open Actions</button>
+          </div>
+          <div id="status" class="status"></div>
+
+          <div class="token-box">
+            <details>
+              <summary style="cursor: pointer; font-weight: 600; color: var(--ink)">
+                Direct Trigger Settings (optional fine-grained GitHub Token)
+              </summary>
+              <p style="margin-top: 8px">
+                Stored only in your browser's <code>localStorage</code>. Needs <code>Actions: Read &amp; Write</code> on
+                <code>Viratvishnu13/reels-studio-3b1b</code>.
+              </p>
+              <div class="row" style="margin-top: 8px">
+                <input id="repo" type="text" value="Viratvishnu13/reels-studio-3b1b" />
+                <input id="gh-token" type="password" placeholder="github_pat_..." />
+              </div>
+              <div class="actions" style="margin-top: 10px">
+                <button class="btn-secondary" id="btn-save-token" type="button">Save Token</button>
+                <button class="btn-secondary" id="btn-refresh-runs" type="button">Refresh Runs</button>
+              </div>
+            </details>
+            <div id="runs" class="runs-list"></div>
+          </div>
+        </section>
+
+        <!-- Right: Rendered Gallery -->
+        <section class="card">
+          <h2>Rendered Reels Gallery</h2>
+          <div id="gallery">Loading gallery...</div>
+        </section>
+      </div>
+    </div>
+
+    <script>
+      const WORKFLOW_FILE = "render-reel.yml";
+      const repoInput = document.getElementById("repo");
+      const tokenInput = document.getElementById("gh-token");
+      const statusEl = document.getElementById("status");
+      const scriptEl = document.getElementById("script");
+      const wordCountEl = document.getElementById("word-count");
+      const estDurEl = document.getElementById("est-duration");
+
+      const savedRepo = localStorage.getItem("rs_repo");
+      const savedToken = localStorage.getItem("rs_token");
+      if (savedRepo) repoInput.value = savedRepo;
+      if (savedToken) tokenInput.value = savedToken;
+
+      function setStatus(msg, ok = true) {
+        statusEl.className = "status " + (ok ? "ok" : "err");
+        statusEl.textContent = msg;
+      }
+
+      scriptEl.addEventListener("input", () => {
+        const words = scriptEl.value.trim() ? scriptEl.value.trim().split(/\s+/).length : 0;
+        const sec = Math.round((words / 165) * 60);
+        wordCountEl.textContent = `${words} words`;
+        estDurEl.textContent = `~${sec} s`;
+      });
+
+      document.getElementById("btn-save-token").addEventListener("click", () => {
+        localStorage.setItem("rs_repo", repoInput.value.trim());
+        localStorage.setItem("rs_token", tokenInput.value.trim());
+        setStatus("Saved token and repository locally in this browser.");
+        loadRuns();
+      });
+
+      document.getElementById("btn-copy-open").addEventListener("click", async () => {
+        const text = scriptEl.value.trim();
+        if (text) {
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {}
+        }
+        const url = `https://github.com/${repoInput.value.trim()}/actions/workflows/${WORKFLOW_FILE}`;
+        window.open(url, "_blank", "noopener");
+        setStatus("Copied script to clipboard and opened GitHub Actions.");
+      });
+
+      document.getElementById("btn-trigger").addEventListener("click", async () => {
+        const repo = repoInput.value.trim();
+        const token = tokenInput.value.trim();
+        const title = document.getElementById("title").value.trim();
+        const script = scriptEl.value.trim();
+        if (!title || !script) {
+          setStatus("Please enter both a Title and a Spoken Script.", false);
+          return;
+        }
+        if (!token) {
+          setStatus("Add a fine-grained PAT under Direct Trigger Settings, or click 'Copy Script & Open Actions'.", false);
+          return;
+        }
+        try {
+          const resp = await fetch(`https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/dispatches`, {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({
+              ref: "main",
+              inputs: {
+                title,
+                script,
+                voice: document.getElementById("voice").value,
+                rate: document.getElementById("rate").value,
+                accent: document.getElementById("accent").value,
+                eyebrow: document.getElementById("eyebrow").value.trim() || "3B1B REELS STUDIO",
+              },
+            }),
+          });
+          if (resp.status === 204) {
+            setStatus("Workflow triggered! It usually takes 2–4 minutes. Watch progress below.");
+            setTimeout(loadRuns, 3000);
+          } else {
+            const err = await resp.text();
+            setStatus(`GitHub API error (${resp.status}): ${err}`, false);
+          }
+        } catch (e) {
+          setStatus(`Network error: ${e.message}`, false);
+        }
+      });
+
+      async function loadRuns() {
+        const repo = repoInput.value.trim();
+        const token = tokenInput.value.trim();
+        const runsEl = document.getElementById("runs");
+        if (!token) {
+          runsEl.innerHTML = "";
+          return;
+        }
+        try {
+          const resp = await fetch(
+            `https://api.github.com/repos/${repo}/actions/workflows/${WORKFLOW_FILE}/runs?per_page=5`,
+            { headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" } }
+          );
+          if (!resp.ok) return;
+          const data = await resp.json();
+          const runs = data.workflow_runs || [];
+          runsEl.innerHTML = runs
+            .map((r) => {
+              const cls = r.conclusion === "success" ? "success" : r.conclusion === "failure" ? "failure" : "";
+              const label = r.conclusion || r.status;
+              return `<div class="run-row">
+                <a href="${r.html_url}" target="_blank" rel="noopener">Run #${r.run_number}</a>
+                <span class="badge ${cls}">${label}</span>
+              </div>`;
+            })
+            .join("");
+        } catch (_) {}
+      }
+      document.getElementById("btn-refresh-runs").addEventListener("click", loadRuns);
+
+      async function loadGallery() {
+        const el = document.getElementById("gallery");
+        try {
+          const resp = await fetch("./gallery.json?t=" + Date.now());
+          const items = await resp.json();
+          if (!items.length) {
+            el.textContent = "No rendered reels yet.";
+            return;
+          }
+          el.innerHTML = items
+            .map(
+              (item) => `
+              <div class="reel-item">
+                <video controls playsinline preload="metadata" src="./${item.video}"></video>
+                <div class="reel-title">${item.title}</div>
+                <div class="reel-meta">${item.duration}s · ${item.size_mb} MB · ${item.voice}</div>
+                <div class="reel-script">${item.script}</div>
+                <a class="btn btn-secondary" href="./${item.video}" download="${item.filename}">Download MP4</a>
+              </div>`
+            )
+            .join("");
+        } catch (e) {
+          el.textContent = "Could not load gallery.json yet.";
+        }
+      }
+
+      loadGallery();
+      loadRuns();
+    </script>
+  </body>
+</html>

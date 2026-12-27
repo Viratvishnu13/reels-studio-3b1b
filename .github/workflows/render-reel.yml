@@ -1,0 +1,132 @@
+name: Render 3B1B Reel
+
+on:
+  workflow_dispatch:
+    inputs:
+      title:
+        description: "Reel title"
+        required: true
+        type: string
+        default: "Why Small Context Beats Huge Prompts"
+      script:
+        description: "Spoken narration script (95-145 words recommended)"
+        required: true
+        type: string
+      voice:
+        description: "Edge TTS voice"
+        required: false
+        type: choice
+        default: "en-US-AndrewNeural"
+        options:
+          - "en-US-AndrewNeural"
+          - "en-US-AvaNeural"
+          - "en-US-BrianNeural"
+          - "en-IN-PrabhatNeural"
+          - "en-IN-NeerjaNeural"
+      rate:
+        description: "Speaking rate"
+        required: false
+        type: string
+        default: "+8%"
+      accent:
+        description: "Primary hex accent color"
+        required: false
+        type: string
+        default: "#58C4DD"
+      eyebrow:
+        description: "Header label"
+        required: false
+        type: string
+        default: "3B1B REELS STUDIO"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install FFmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: Install Python dependencies (edge-tts, whisper, numpy)
+        run: |
+          pip install --quiet --upgrade pip
+          pip install --quiet edge-tts numpy
+          pip install --quiet --extra-index-url https://download.pytorch.org/whl/cpu torch openai-whisper
+
+      - name: Install HyperFrames
+        run: npm install -g hyperframes@0.10.74
+
+      - name: Generate and render reel
+        env:
+          REEL_TITLE: ${{ inputs.title }}
+          REEL_SCRIPT: ${{ inputs.script }}
+          REEL_VOICE: ${{ inputs.voice }}
+          REEL_RATE: ${{ inputs.rate }}
+          REEL_ACCENT: ${{ inputs.accent }}
+          REEL_EYEBROW: ${{ inputs.eyebrow }}
+        run: |
+          python3 scripts/generate_reel.py \
+            --title "$REEL_TITLE" \
+            --script "$REEL_SCRIPT" \
+            --voice "$REEL_VOICE" \
+            --rate "$REEL_RATE" \
+            --accent "$REEL_ACCENT" \
+            --eyebrow "$REEL_EYEBROW" \
+            --whisper-model base.en \
+            --update-gallery
+
+      - name: Upload rendered MP4 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rendered-reel
+          path: export/reel-*.mp4
+          retention-days: 30
+
+      - name: Commit rendered reel and updated gallery
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f export/reel-*.mp4 docs/export/reel-*.mp4 docs/gallery.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Render reel: ${{ inputs.title }}"
+            git push
+          fi
+
+      - name: Configure Pages
+        if: success()
+        continue-on-error: true
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: success()
+        continue-on-error: true
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+      - name: Deploy Pages
+        if: success()
+        continue-on-error: true
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,13 @@
+[
+  {
+    "id": "open-vs-closed-agent-harnesses-reel-2026-12-26-1229",
+    "title": "Open vs Closed Agent Harnesses",
+    "video": "export/reel-2026-12-26-1229.mp4",
+    "filename": "reel-2026-12-26-1229.mp4",
+    "duration": 50.93,
+    "size_mb": 7.51,
+    "voice": "en-US-AndrewNeural",
+    "script": "Everyone is betting on the smartest AI model. Wrong bet. A raw model is just an engine. What actually wins is the harness—the memory, tools, and guardrails around it. Change only the harness, and the same model jumped from 52.8% to 66.5% on Terminal-Bench. Closed harnesses like Claude Code and Cursor look invincible on day one. One team ships fast, polish is tight—a clean straight line going up. Meanwhile, open-source—OpenCode, OpenHands, Cline, OpenClaw—starts messy, rough around the edges. Here's the catch. Closed teams improve linearly, one sprint at a time. Open harnesses compound. Every edge case a developer fixes becomes a reusable skill for thousands of others. Given enough time, the compounding curve always crosses the straight line. The model gets commoditized. The open harness wins.",
+    "created_at": "2026-12-26T12:29:00Z"
+  }
+]
